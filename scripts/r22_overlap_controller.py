@@ -52,7 +52,7 @@ MANIFEST_BLOB = "5c34f22c5bfb7d802fe9052aa77f199c539a65b1"
 MANIFEST_COUNT = 3562
 
 def parse_manifest(raw, expected_blob=MANIFEST_BLOB, expected_count=MANIFEST_COUNT):
-    require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\\0" + raw).hexdigest() == expected_blob)
+    require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == expected_blob)
     ids = raw.decode("utf-8").split()
     require(len(ids) == expected_count == len(set(ids)))
     require(all(x.isascii() and x.isdecimal() and x[0] != "0" for x in ids))
@@ -139,8 +139,8 @@ def selftest():
         f.write_bytes(raw)
         expected = hashlib.sha256(raw).hexdigest()
         training = ["123","789"]
-        sample = b"123\\n789\\n"
-        blob = hashlib.sha1(b"blob " + str(len(sample)).encode() + b"\\0" + sample).hexdigest()
+        sample = b"123\n789\n"
+        blob = hashlib.sha1(b"blob " + str(len(sample)).encode() + b"\0" + sample).hexdigest()
         require(parse_manifest(sample, blob, 2) == training)
         (p/"train-00000-of-00001.parquet").write_bytes(b"never read")
         receipt = ns["verify"](p, expected, training)
