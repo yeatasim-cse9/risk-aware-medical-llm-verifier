@@ -1,0 +1,38 @@
+name: R61 Kaggle Read-only Quota and Slot Preflight
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/r61_kaggle_preflight.py'
+      - 'tests/test_r61_kaggle_preflight.py'
+      - '.github/workflows/r61-kaggle-readonly-preflight.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r61-kaggle-readonly-preflight
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.repository == 'yeatasim-cse9/risk-aware-medical-llm-verifier' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p test_r61_kaggle_preflight.py -v
+      - name: Install pinned Kaggle CLI
+        run: python -m pip install 'kaggle==2.2.5' 'six==1.17.0'
+      - name: Read-only Kaggle quota and slot checks
+        env:
+          KAGGLE_API_TOKEN: \${{ secrets.KAGGLE_API_TOKEN }}
+        run: python scripts/r61_kaggle_preflight.py
