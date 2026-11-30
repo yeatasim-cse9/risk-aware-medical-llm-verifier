@@ -26,11 +26,22 @@ def quota_failure_class(text: str) -> str:
     if "404" in low or "not found" in low: return "QUOTA_ENDPOINT_NOT_FOUND"
     if "429" in low or "rate limit" in low: return "API_RATE_LIMIT"
     if "timeout" in low: return "API_TIMEOUT"
+    if "invalid choice" in low or "no such command" in low: return "CLI_COMMAND_UNAVAILABLE"
     return "UNCLASSIFIED_API_FAILURE"
 
+def safe_error(text: str) -> str:
+    text=ANSI.sub("",text)
+    text=re.sub(r"(?i)bearer\s+\S+","Bearer [REDACTED]",text)
+    text=re.sub(r"(?i)(token|secret|password|authorization)(\s*[:=]\s*)\S+",r"\1\2[REDACTED]",text)
+    text=re.sub(r"https?://\S+", "[URL_REDACTED]", text)
+    text=re.sub(r"\b[A-Za-z0-9_-]{32,}\b","[LONG_VALUE_REDACTED]",text)
+    return " ".join(text.split())[:240]
+
 def run():
+    stage="secret"
     if not os.environ.get("KAGGLE_API_TOKEN"):
         raise RuntimeError("KAGGLE_API_TOKEN_MISSING")
+    stage="quota"
     p=subprocess.run(["kaggle","quota"],capture_output=True,text=True,timeout=90)
     combined=(p.stdout or "")+"\n"+(p.stderr or "")
     quota_ok=p.returncode==0
@@ -46,9 +57,11 @@ def run():
         print("R61_KAGGLE_QUOTA_ENDPOINT=FAILED")
         print("R61_QUOTA_FAILURE_CLASS="+quota_failure_class(combined))
         print("R61_QUOTA_EXIT_CODE="+str(p.returncode))
+        print("R61_QUOTA_SAFE_ERROR="+safe_error(combined))
         print("R61_QUOTA_RESPONSE_SHA256="+hashlib.sha256(combined.encode()).hexdigest())
-    # Independent read-only API calls determine whether authentication and listing still work.
+    stage="prior-kernel-status"
     prior=check(PRIOR_KERNEL,"any")
+    stage="target-kernel-status"
     target=check(R61_KERNEL,"any")
     if target != "missing":
         raise RuntimeError("R61_TARGET_SLOT_EXISTS_NO_RESUBMISSION")
@@ -61,10 +74,11 @@ def run():
         print("R61_SUBMISSION_GATE=BLOCKED_CURRENT_QUOTA_NOT_VERIFIED")
 
 if __name__=="__main__":
+    stage="initialization"
     try:
         run()
     except Exception as exc:
         code=str(exc)
         allowed={"KAGGLE_API_TOKEN_MISSING","R61_TARGET_SLOT_EXISTS_NO_RESUBMISSION"}
-        print("R61_PREFLIGHT_BLOCKED="+(code if code in allowed else "STATUS_OR_API_REVIEW_REQUIRED"))
+        print("R61_PREFLIGHT_BLOCKED="+(code if code in allowed else "STAGE_"+str(locals().get("stage","UNKNOWN")).upper().replace("-","_")))
         raise SystemExit(1) from None
