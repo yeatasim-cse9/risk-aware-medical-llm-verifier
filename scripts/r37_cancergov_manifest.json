@@ -1,0 +1,585 @@
+{
+  "revision": "577bd37b96c02d1833b2c9eed2de9f96964e96cb",
+  "files": [
+    {
+      "path": "1_CancerGov_QA/0000001_1.xml",
+      "sha": "5b887e4224c0cb0554b8ccc91e1f8bbd3b13bc7d",
+      "size": 24727
+    },
+    {
+      "path": "1_CancerGov_QA/0000001_2.xml",
+      "sha": "e5f78f3edab986bc1ef1fb9fdef1cc89201958d6",
+      "size": 26307
+    },
+    {
+      "path": "1_CancerGov_QA/0000001_3.xml",
+      "sha": "2f20c9494d675a9052c3bd54c67ea7c0be9254a2",
+      "size": 22996
+    },
+    {
+      "path": "1_CancerGov_QA/0000001_4.xml",
+      "sha": "4026ea24bcced18ff1dcbb626845636b75dae939",
+      "size": 22542
+    },
+    {
+      "path": "1_CancerGov_QA/0000001_5.xml",
+      "sha": "e66a549dc68b8b7bba4e1a8baf813c23385e065d",
+      "size": 22035
+    },
+    {
+      "path": "1_CancerGov_QA/0000001_6.xml",
+      "sha": "ad323c5ba14adaefcf0ccb676236b97b769698ca",
+      "size": 39391
+    },
+    {
+      "path": "1_CancerGov_QA/0000001_7.xml",
+      "sha": "77eb21b39f60113fa4ce9be391000a2a430984a9",
+      "size": 45529
+    },
+    {
+      "path": "1_CancerGov_QA/0000003_1.xml",
+      "sha": "586e5709fb3ac83832d5837ab0f16dbbc6fb8bd1",
+      "size": 29785
+    },
+    {
+      "path": "1_CancerGov_QA/0000003_2.xml",
+      "sha": "3b60a21a86a09ef77e9a1cc01871522f7960c04c",
+      "size": 20819
+    },
+    {
+      "path": "1_CancerGov_QA/0000003_3.xml",
+      "sha": "1ff8d002651f061a48e536a3c1cee58269bde374",
+      "size": 36855
+    },
+    {
+      "path": "1_CancerGov_QA/0000003_4.xml",
+      "sha": "38975b79999f0be27aa18ae2507527475ef5f813",
+      "size": 47178
+    },
+    {
+      "path": "1_CancerGov_QA/0000003_5.xml",
+      "sha": "c9294d35263a3fbcaccc63b319a76ee09beba02c",
+      "size": 59063
+    },
+    {
+      "path": "1_CancerGov_QA/0000003_6.xml",
+      "sha": "8e1a3de3f83393f54bc208560ca31ec43e60c61b",
+      "size": 44946
+    },
+    {
+      "path": "1_CancerGov_QA/0000004_1.xml",
+      "sha": "19b304c1f3658fc847f807d8b33f70047e814ef3",
+      "size": 37352
+    },
+    {
+      "path": "1_CancerGov_QA/0000004_2.xml",
+      "sha": "42d9e47f48748661a9aca2f9f42ac3445176560a",
+      "size": 52130
+    },
+    {
+      "path": "1_CancerGov_QA/0000004_3.xml",
+      "sha": "52b23d9b960ed0c6a8c02f5a44e6d31d2e1c1b01",
+      "size": 26368
+    },
+    {
+      "path": "1_CancerGov_QA/0000004_4.xml",
+      "sha": "816fab85ddc1bb96a5be836bc91301c7fb2ac11b",
+      "size": 31545
+    },
+    {
+      "path": "1_CancerGov_QA/0000004_5.xml",
+      "sha": "b1649408a53ececd21be53d1d9eb77efd17cfbca",
+      "size": 22729
+    },
+    {
+      "path": "1_CancerGov_QA/0000004_6.xml",
+      "sha": "7f98f1cb82e49363f1ccd72e4c668a4a0c396cc7",
+      "size": 35994
+    },
+    {
+      "path": "1_CancerGov_QA/0000004_7.xml",
+      "sha": "950f47cb0869a11aedeffbbe8c8b338ec635ec20",
+      "size": 46915
+    },
+    {
+      "path": "1_CancerGov_QA/0000005_1.xml",
+      "sha": "2fc0b6ea3dc33be8a4a0c19d62021066c37eac3a",
+      "size": 26374
+    },
+    {
+      "path": "1_CancerGov_QA/0000005_2.xml",
+      "sha": "c877c52d7ecd26e5ff8572326e5d55e0be8645df",
+      "size": 6994
+    },
+    {
+      "path": "1_CancerGov_QA/0000006_1.xml",
+      "sha": "ef63637b490c62e216e2c41ac81e08d9f9887038",
+      "size": 54191
+    },
+    {
+      "path": "1_CancerGov_QA/0000006_2.xml",
+      "sha": "a01b13b334096ecc49f7b1ff543a8a9bb56a0678",
+      "size": 21507
+    },
+    {
+      "path": "1_CancerGov_QA/0000006_3.xml",
+      "sha": "e02096cf1458cef0f2d2694b9fbd13c740e10e20",
+      "size": 37681
+    },
+    {
+      "path": "1_CancerGov_QA/0000006_4.xml",
+      "sha": "2b29ed020e6a6ceafbf7d6e45250a36bdca4d5ab",
+      "size": 23678
+    },
+    {
+      "path": "1_CancerGov_QA/0000006_5.xml",
+      "sha": "00aeb2be5b478c75d4790fe5b5d2e4aa338187c7",
+      "size": 24642
+    },
+    {
+      "path": "1_CancerGov_QA/0000006_6.xml",
+      "sha": "3fa95ebaf792af80373750ad03c2f4aaa40f6774",
+      "size": 35971
+    },
+    {
+      "path": "1_CancerGov_QA/0000006_7.xml",
+      "sha": "eef9329fcc76b33b696a9a09fdb9fda6c4bcae99",
+      "size": 27358
+    },
+    {
+      "path": "1_CancerGov_QA/0000006_8.xml",
+      "sha": "a8443f18d9a759b2749b597186766490918d2ed0",
+      "size": 26655
+    },
+    {
+      "path": "1_CancerGov_QA/0000006_9.xml",
+      "sha": "6e0bcac01e5c03a32aaa2188c6115938af3d9836",
+      "size": 26964
+    },
+    {
+      "path": "1_CancerGov_QA/0000007_1.xml",
+      "sha": "ee6208356f5e92f2be975da6ed73571943b2700f",
+      "size": 30529
+    },
+    {
+      "path": "1_CancerGov_QA/0000007_2.xml",
+      "sha": "703fca8e6debf0c5fd829eaf4d5cbefcab870b8a",
+      "size": 37650
+    },
+    {
+      "path": "1_CancerGov_QA/0000007_3.xml",
+      "sha": "7fae93009e184a0478992d178fcb24471f4a4c54",
+      "size": 38193
+    },
+    {
+      "path": "1_CancerGov_QA/0000007_4.xml",
+      "sha": "305ce71e409caecea00dcd6d8d828d1ffc9ec0f9",
+      "size": 13181
+    },
+    {
+      "path": "1_CancerGov_QA/0000007_5.xml",
+      "sha": "ca98c31b8c57d7bf079c79d3271ca8c0ea85464c",
+      "size": 3116
+    },
+    {
+      "path": "1_CancerGov_QA/0000009_1.xml",
+      "sha": "56bccc3df5facc9c352d1dbc6fe03eee157dd2a8",
+      "size": 31473
+    },
+    {
+      "path": "1_CancerGov_QA/0000009_2.xml",
+      "sha": "502cb7ef068de0e7c55e39f96b4c3b2839d5956f",
+      "size": 33022
+    },
+    {
+      "path": "1_CancerGov_QA/0000010_1.xml",
+      "sha": "f461f61053d934b805bc77947e99aebefa7f16d6",
+      "size": 36599
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_1.xml",
+      "sha": "c5f93b90c5857f5c0c1c87e1ec72880b27cd777a",
+      "size": 12667
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_2_1.xml",
+      "sha": "5e7443aea79839fcee2266b0c5e0074ebda1e8aa",
+      "size": 4178
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_2_2.xml",
+      "sha": "dfed3a743489dbc7d5b1aeeb03f6ad2a00ba2523",
+      "size": 4911
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_2_3.xml",
+      "sha": "a27fcf99645715345c62577dfbceca1b7b967054",
+      "size": 3631
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_2_4.xml",
+      "sha": "e9387087b4970c861a292bc993860803ad9a3c12",
+      "size": 1874
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_2_5.xml",
+      "sha": "775fcc0d4f4c771a4195cdbf000ac0b2d83a5f16",
+      "size": 2966
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_2_6.xml",
+      "sha": "23a9f8cd764afbe2fe6ef0ae36dcee084827ffe2",
+      "size": 1089
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_2.xml",
+      "sha": "2a62c2509061a41addaf7b838d7c433c574d7681",
+      "size": 20435
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_3_1.xml",
+      "sha": "4a82afbe197bfe8a0f876a2b08b549ee4122337e",
+      "size": 4371
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_3_2.xml",
+      "sha": "234382451490ca7f586d9b3749224eba7d916d8b",
+      "size": 3974
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_3_3.xml",
+      "sha": "9ac7018880d3324bbc2cbcfa7140ec7611b12767",
+      "size": 3530
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_3_4.xml",
+      "sha": "348fa71b30be4216d6a030e216c87825c5e42b00",
+      "size": 3812
+    },
+    {
+      "path": "1_CancerGov_QA/0000013_3.xml",
+      "sha": "028d5a9746b728d2833551e71566e78be4c7a4df",
+      "size": 16796
+    },
+    {
+      "path": "1_CancerGov_QA/0000014_1.xml",
+      "sha": "c7fd73ca60ed25e0c5e3e2d6be150c98a77ba1c1",
+      "size": 31245
+    },
+    {
+      "path": "1_CancerGov_QA/0000014_2.xml",
+      "sha": "60fe66d74eec2168c224691551c2ecbf9d995219",
+      "size": 25759
+    },
+    {
+      "path": "1_CancerGov_QA/0000014_3.xml",
+      "sha": "389f85189bd534cffe32ea6f6ebde16a4cc1c549",
+      "size": 19240
+    },
+    {
+      "path": "1_CancerGov_QA/0000014_4.xml",
+      "sha": "4f3f4a974f010fb408d5d96d37660fe3ecdcc2eb",
+      "size": 3399
+    },
+    {
+      "path": "1_CancerGov_QA/0000015_1.xml",
+      "sha": "5e8abbbd1da276c1287bbfbcdbe1db8bda51a06e",
+      "size": 46088
+    },
+    {
+      "path": "1_CancerGov_QA/0000016_1.xml",
+      "sha": "b6f1b68c814e4c66b851cba1ed688525767cbe66",
+      "size": 24123
+    },
+    {
+      "path": "1_CancerGov_QA/0000017_1.xml",
+      "sha": "bc312a7cd8ae16ff1860adbf7856d65755e4b141",
+      "size": 36502
+    },
+    {
+      "path": "1_CancerGov_QA/0000018_1.xml",
+      "sha": "2e8f847a0134debb9b4ba3eae1a49fcd73ee00ce",
+      "size": 37908
+    },
+    {
+      "path": "1_CancerGov_QA/0000019_1.xml",
+      "sha": "357dd5425a34b9845ae7b426f0386d8e77532cdf",
+      "size": 32125
+    },
+    {
+      "path": "1_CancerGov_QA/0000019_2.xml",
+      "sha": "5b1bd2e6a6ddee9f3dbd60d41cb02bd37e059172",
+      "size": 29944
+    },
+    {
+      "path": "1_CancerGov_QA/0000019_3.xml",
+      "sha": "1b78b48ab4055a3c93aa3fb8894b92766449ce8b",
+      "size": 21190
+    },
+    {
+      "path": "1_CancerGov_QA/0000019_4.xml",
+      "sha": "f0cbd205ac36cfefd13c0ba16dbb730f71b980a7",
+      "size": 18496
+    },
+    {
+      "path": "1_CancerGov_QA/0000019_5.xml",
+      "sha": "1e93de8867097d2a8dec585fc61987c74526891f",
+      "size": 5794
+    },
+    {
+      "path": "1_CancerGov_QA/0000020_1.xml",
+      "sha": "747da4ce7fb02d1d47eee250e08fdce1616b0b7c",
+      "size": 28547
+    },
+    {
+      "path": "1_CancerGov_QA/0000021_1.xml",
+      "sha": "ae3d0ad4f934eef5484163e71816a5a2f418f710",
+      "size": 27652
+    },
+    {
+      "path": "1_CancerGov_QA/0000021_2.xml",
+      "sha": "74e3790fbc53fde83d4512655cec61566a117266",
+      "size": 4039
+    },
+    {
+      "path": "1_CancerGov_QA/0000022_1.xml",
+      "sha": "55771f8fe5c9cd8a8fc27ace8685daf268d99f05",
+      "size": 32872
+    },
+    {
+      "path": "1_CancerGov_QA/0000023_1.xml",
+      "sha": "990310a71df629fc26f86489c37ae6cc0899d6e8",
+      "size": 38029
+    },
+    {
+      "path": "1_CancerGov_QA/0000024_1.xml",
+      "sha": "9cdb8c00a78d7c44f7fba7915e89f6a98529983e",
+      "size": 27049
+    },
+    {
+      "path": "1_CancerGov_QA/0000024_10.xml",
+      "sha": "a140551537f9dd2c17b5f41b8cd8cf13d45e6581",
+      "size": 5133
+    },
+    {
+      "path": "1_CancerGov_QA/0000024_2.xml",
+      "sha": "ccdc575f8f190b3688cbe998affef957942af9d6",
+      "size": 31645
+    },
+    {
+      "path": "1_CancerGov_QA/0000024_3.xml",
+      "sha": "784bdee0c6a7cdd77df936af2403177336c53c1f",
+      "size": 38421
+    },
+    {
+      "path": "1_CancerGov_QA/0000024_4.xml",
+      "sha": "ae853665cc8eda84f6d25b145e54520491c607c1",
+      "size": 23059
+    },
+    {
+      "path": "1_CancerGov_QA/0000024_5.xml",
+      "sha": "caed7aa1eb7a0e6ca0cf59d3e6cef9677edcf2b4",
+      "size": 27029
+    },
+    {
+      "path": "1_CancerGov_QA/0000024_6.xml",
+      "sha": "8e2a2aa2be647fc2b9453ca7a553ce569c375189",
+      "size": 31424
+    },
+    {
+      "path": "1_CancerGov_QA/0000024_7.xml",
+      "sha": "9e96949f4e95396c2a0b5954d01f519da1c567c7",
+      "size": 39901
+    },
+    {
+      "path": "1_CancerGov_QA/0000024_8.xml",
+      "sha": "1043d83de2a9e2ff9197fa213fbbb7ec19678c16",
+      "size": 28190
+    },
+    {
+      "path": "1_CancerGov_QA/0000024_9.xml",
+      "sha": "1a042352b31942d265c1ac3e0297a07f6eaba4c3",
+      "size": 14196
+    },
+    {
+      "path": "1_CancerGov_QA/0000025_1.xml",
+      "sha": "aee94c5da8c5489913646ca8ed4290bb654f9967",
+      "size": 30859
+    },
+    {
+      "path": "1_CancerGov_QA/0000025_2.xml",
+      "sha": "394d40287f2a8ba376b8dcfa77b9d8e8092842fa",
+      "size": 39967
+    },
+    {
+      "path": "1_CancerGov_QA/0000026_1.xml",
+      "sha": "ff0ec77cfef7e7f3608123081b1cc737178677ab",
+      "size": 22134
+    },
+    {
+      "path": "1_CancerGov_QA/0000026_2.xml",
+      "sha": "cb8aaa586f76e6af98c4c493392f36bfed02afbc",
+      "size": 26137
+    },
+    {
+      "path": "1_CancerGov_QA/0000026_3.xml",
+      "sha": "c696d17281f9e106774e76da5efc84c33cb09408",
+      "size": 52636
+    },
+    {
+      "path": "1_CancerGov_QA/0000027_1.xml",
+      "sha": "c8befdda187e94e5dbf5a624992b59ced46e26a9",
+      "size": 57338
+    },
+    {
+      "path": "1_CancerGov_QA/0000027_2.xml",
+      "sha": "a4bd7c402fb8abaf1f7eade177e21deed5cc6f30",
+      "size": 27618
+    },
+    {
+      "path": "1_CancerGov_QA/0000027_3.xml",
+      "sha": "412604c16f9983ec233b14e1cc7090c0aa884a97",
+      "size": 27531
+    },
+    {
+      "path": "1_CancerGov_QA/0000027_4.xml",
+      "sha": "f0b5d7559455bae9b15cb163567dd35e6450e4a9",
+      "size": 33381
+    },
+    {
+      "path": "1_CancerGov_QA/0000027_5.xml",
+      "sha": "dbdce0809b6a1c2f8f9d548b4c2b73af5516c2e7",
+      "size": 4913
+    },
+    {
+      "path": "1_CancerGov_QA/0000028_1.xml",
+      "sha": "8110baed6ae1e2103ceeb62bf5941d380943f3bb",
+      "size": 31592
+    },
+    {
+      "path": "1_CancerGov_QA/0000028_2.xml",
+      "sha": "69439d00e5e20c3da5f1c39216e72102160115c1",
+      "size": 37191
+    },
+    {
+      "path": "1_CancerGov_QA/0000028_3.xml",
+      "sha": "ef86bafd093a0885fdfbf2bd879832220a953f54",
+      "size": 23956
+    },
+    {
+      "path": "1_CancerGov_QA/0000028_4.xml",
+      "sha": "8eee7353044addb97d0c9b1f7220139a2ff2ceb8",
+      "size": 20482
+    },
+    {
+      "path": "1_CancerGov_QA/0000028_5.xml",
+      "sha": "dce586886be32548588dfceed13eeeacc6310557",
+      "size": 5853
+    },
+    {
+      "path": "1_CancerGov_QA/0000030_1.xml",
+      "sha": "eb07fe768bb3e52ae62aae782829165a4ce8b9ba",
+      "size": 37184
+    },
+    {
+      "path": "1_CancerGov_QA/0000031_1.xml",
+      "sha": "03ebdf99c011e9ce734a85589dd7dd81be31cbb6",
+      "size": 36634
+    },
+    {
+      "path": "1_CancerGov_QA/0000031_2.xml",
+      "sha": "d263148dcda16084a93650c79f3bbd33e72c378b",
+      "size": 4755
+    },
+    {
+      "path": "1_CancerGov_QA/0000032_1.xml",
+      "sha": "567e25448979553b441528cf53ba33f313f8599c",
+      "size": 52532
+    },
+    {
+      "path": "1_CancerGov_QA/0000032_2.xml",
+      "sha": "27e088543e644e9e7b6cf73f48e878c4c11be85d",
+      "size": 26461
+    },
+    {
+      "path": "1_CancerGov_QA/0000032_3.xml",
+      "sha": "179ceb8b0696837eb9f6809b4812d29a08bfda1b",
+      "size": 23680
+    },
+    {
+      "path": "1_CancerGov_QA/0000032_4.xml",
+      "sha": "2ae9cd7c8fdbc02b567f71a71be2dfe033dbed2b",
+      "size": 6098
+    },
+    {
+      "path": "1_CancerGov_QA/0000033_1.xml",
+      "sha": "8c7ae91f0f4bc49bde3c89d0fc64058cfadf0709",
+      "size": 24383
+    },
+    {
+      "path": "1_CancerGov_QA/0000034_1.xml",
+      "sha": "aaed2eee4a538c41d5f7bd8ba0d681af0fa58d47",
+      "size": 28659
+    },
+    {
+      "path": "1_CancerGov_QA/0000035_1.xml",
+      "sha": "b96e8d0a5e944c41fe788dfc9922adffff8a9d11",
+      "size": 27158
+    },
+    {
+      "path": "1_CancerGov_QA/0000036_1.xml",
+      "sha": "596b1950dd5eb534976ae4bb41a5dcfceef46ffa",
+      "size": 38000
+    },
+    {
+      "path": "1_CancerGov_QA/0000036_2.xml",
+      "sha": "82374857095188a35f0026894924fb17f8d4e112",
+      "size": 18834
+    },
+    {
+      "path": "1_CancerGov_QA/0000036_3.xml",
+      "sha": "27ea818950c531cd1946027e23e8b5d5296e03ad",
+      "size": 3258
+    },
+    {
+      "path": "1_CancerGov_QA/0000037_1.xml",
+      "sha": "33a908d3d3cc6b70cea662d491a5b430f5e83a10",
+      "size": 33734
+    },
+    {
+      "path": "1_CancerGov_QA/0000037_2.xml",
+      "sha": "013623beb774ad692891a336f773d67979e91377",
+      "size": 34238
+    },
+    {
+      "path": "1_CancerGov_QA/0000037_3.xml",
+      "sha": "6d2d36cc6d56a14f3a0afb67a51d38a890fcffdb",
+      "size": 18241
+    },
+    {
+      "path": "1_CancerGov_QA/0000037_4.xml",
+      "sha": "77785965f3965cc05a30cc661509504c4c35d411",
+      "size": 3203
+    },
+    {
+      "path": "1_CancerGov_QA/0000039_1.xml",
+      "sha": "c7b7f36b92c30abcc416f8896f3ecf2f8e1d10fb",
+      "size": 23949
+    },
+    {
+      "path": "1_CancerGov_QA/0000040_1.xml",
+      "sha": "489caba17468bf4ff152abf89a2261996ddbd42e",
+      "size": 23337
+    },
+    {
+      "path": "1_CancerGov_QA/0000041_1.xml",
+      "sha": "fbbaa9573cd9663bd9cea8d5f404b1bf880ddd6e",
+      "size": 29252
+    },
+    {
+      "path": "1_CancerGov_QA/0000043_1.xml",
+      "sha": "91cc996a2a6c69fe0ab33681a3142acde6aafb2e",
+      "size": 29519
+    }
+  ]
+}
