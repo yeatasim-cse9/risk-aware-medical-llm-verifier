@@ -1,0 +1,51 @@
+name: R60 FDA Qwen Read-only Preflight
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/r60_fda_pilot_runner.py'
+      - 'scripts/build_r60_fda_pilot.py'
+      - 'scripts/r60_fda_pilot_controller.py'
+      - 'scripts/verify_r60_fda_pilot.py'
+      - 'scripts/r13h_model_gate.py'
+      - 'tests/test_r60_fda_pilot.py'
+      - '.github/workflows/r60-fda-pilot-readonly-preflight.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    if: github.repository == 'yeatasim-cse9/risk-aware-medical-llm-verifier' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout source without credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Offline R60 regression tests and private package build
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_r60_fda_pilot.py -v
+          python scripts/build_r60_fda_pilot.py --commit "$(git rev-parse HEAD)" --out build/r60-fda-pilot
+          python -m py_compile build/r60-fda-pilot/runner.py build/r60-fda-pilot/r13h_model_gate.py
+      - name: Install pinned Kaggle CLI
+        run: python -m pip install "kaggle==2.2.5" "six==1.17.0"
+      - name: Read-only Hugging Face and Kaggle preflight; no notebook submission
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$KAGGLE_API_TOKEN" ]]; then
+            echo "::error::Kaggle API token is not configured"
+            exit 1
+          fi
+          python scripts/r60_fda_pilot_controller.py preflight
+          echo "R60_READ_ONLY_PREFLIGHT_COMPLETE_NO_GPU_SUBMISSION"
