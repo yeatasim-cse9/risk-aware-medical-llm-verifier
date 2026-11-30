@@ -1,12 +1,6 @@
 name: R61 Kaggle Read-only Quota and Slot Preflight
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/r61_kaggle_preflight.py'
-      - 'tests/test_r61_kaggle_preflight.py'
-      - '.github/workflows/r61-kaggle-readonly-preflight.yml'
   workflow_dispatch:
 
 permissions:
