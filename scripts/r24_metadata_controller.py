@@ -47,7 +47,7 @@ def notify(message):
 def package(path, c, kernel):
     payload = base64.b64encode(zlib.compress(json.dumps(c["public"],sort_keys=True,separators=(",",":")).encode(),9)).decode()
     require(len(payload) <= 1500000)
-    code = RUNNER + "\nimport base64,zlib\ntry:\n    public=json.loads(zlib.decompress(base64.b64decode(" + repr(payload) + ")))\n    receipt=screen(Path('/kaggle/input'), " + repr(c["inventory_sha256"]) + ", public)\n    receipt.update(run_id=" + repr(c["run_id"]) + ", source_commit=" + repr(c["source_commit"]) + ", public_metadata_sha256=" + repr(c["public_metadata_sha256"]) + ")\n    Path('/kaggle/working/R24_RECEIPT.json').write_text(json.dumps(receipt))\nexcept Exception:\n    raise RuntimeError('R24_PRIVATE_CHECK_FAILED') from None\n"
+    code = RUNNER + "\nimport base64,zlib\ntry:\n    raw=zlib.decompress(base64.b64decode(" + repr(payload) + "))\n    if hashlib.sha256(raw).hexdigest() != " + repr(c["public_metadata_sha256"]) + ":\n        raise ValueError('PUBLIC_METADATA_HASH_MISMATCH')\n    public=json.loads(raw)\n    receipt=screen(Path('/kaggle/input'), " + repr(c["inventory_sha256"]) + ", public)\n    receipt.update(run_id=" + repr(c["run_id"]) + ", source_commit=" + repr(c["source_commit"]) + ", public_metadata_sha256=" + repr(c["public_metadata_sha256"]) + ")\n    Path('/kaggle/working/R24_RECEIPT.json').write_text(json.dumps(receipt))\nexcept Exception:\n    raise RuntimeError('R24_PRIVATE_CHECK_FAILED') from None\n"
     compile(code, "runner.py", "exec")
     (path / "runner.py").write_text(code)
     meta = {"id": kernel, "title": kernel.split("/")[1], "code_file": "runner.py",
@@ -118,9 +118,9 @@ def selftest():
         public={"1":good,"2":good,"3":dict(good,doi="10.1234/OLD"),"4":dict(good,title="Follow-up NCT12345678"),"5":dict(good,is_retracted=True),"6":{"state":"unresolved"},"7":dict(good,license_code="CC BY-NC")}
         a=ns["screen"](p,digest,public)
         require(a["counts"]=={"preliminary_metadata_pass":1,"cross_identifier_or_title_trial_match":2,"retracted_or_unknown":1,"unresolved":1,"license_or_type_not_cleared":1})
-        c={"inventory_sha256":digest,"public":public,"public_metadata_sha256":"b"*64,"run_id":"1","source_commit":"a"*40,"dataset_source":"owner/example"}
+        c={"inventory_sha256":digest,"public":public,"public_metadata_sha256":hashlib.sha256(json.dumps(public,sort_keys=True,separators=(",",":")).encode()).hexdigest(),"run_id":"1","source_commit":"a"*40,"dataset_source":"owner/example"}
         package(p,c,"owner/example")
-        a.update(run_id="1",source_commit="a"*40,public_metadata_sha256="b"*64)
+        a.update(run_id="1",source_commit="a"*40,public_metadata_sha256=c["public_metadata_sha256"])
         rp=p/"receipt.json";rp.write_text(json.dumps(a));validate_receipt(rp,c)
         a["counts"]["preliminary_metadata_pass"]=10
         rp.write_text(json.dumps(a))
