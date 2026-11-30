@@ -112,7 +112,7 @@ def download_and_verify():
 def submit():
     require(os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "R60_NO_RETRY")
     require(os.environ.get("CONFIRM_ONE_GPU_RUN") == "true", "R60_GPU_CONSENT_REQUIRED")
-    require(os.environ.get("CONFIRM_RIGHTS_QUOTA_AND_PRIVACY") == "true", "R60_RIGHTS_QUOTA_PRIVACY_CONFIRMATION_REQUIRED")
+    require(os.environ.get("CONFIRM_PRIVATE_DATASET_AND_QUOTA") == "true", "R60_PRIVATE_DATASET_AND_QUOTA_CONFIRMATION_REQUIRED")
     manifest, ready = preflight(strict_dataset=True)
     require(ready, "R60_DATASET_REQUIRED")
     package = build_package()
