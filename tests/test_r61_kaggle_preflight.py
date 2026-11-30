@@ -17,6 +17,7 @@ class QuotaParsingTests(unittest.TestCase):
     def test_long_rows_are_bounded(self):
         self.assertEqual(len(quota_lines("GPU "+("x"*500))[0]),240)
     def test_failure_classification(self):
+        self.assertEqual(quota_failure_class("Authentication required to call the Kaggle API"),"AUTH_OR_TOKEN_REJECTED")
         self.assertEqual(quota_failure_class("HTTP 401 Unauthorized"),"AUTH_OR_TOKEN_REJECTED")
         self.assertEqual(quota_failure_class("403 Forbidden"),"QUOTA_ENDPOINT_FORBIDDEN")
         self.assertEqual(quota_failure_class("timeout"),"API_TIMEOUT")
