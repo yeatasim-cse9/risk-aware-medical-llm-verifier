@@ -11,6 +11,7 @@ on:
       - 'scripts/r13h_model_gate.py'
       - 'tests/test_r60_fda_pilot.py'
       - '.github/workflows/r60-fda-pilot-readonly-preflight.yml'
+      - '.github/workflows/r60-fda-pilot-controller.yml'
   workflow_dispatch:
 
 permissions:
