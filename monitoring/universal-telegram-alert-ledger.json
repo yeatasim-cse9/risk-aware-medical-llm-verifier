@@ -21,7 +21,8 @@
     "github:45600927296:1:started",
     "github:45600927296:1:success",
     "github:46529525376:1:failure",
-    "github:46529559927:1:failure"
+    "github:46529559927:1:failure",
+    "github:46529636680:1:failure"
   ],
   "kaggle_events": {
     "cpu-a": {
