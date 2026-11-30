@@ -9,6 +9,7 @@ import time
 import urllib.request
 import urllib.parse
 from r13g_private_cpu_controller import config, cli, state, require
+from kaggle_status import ACTIVE
 
 RUNNER = '''
 import hashlib
@@ -82,7 +83,7 @@ def main():
             print("R19B_INVENTORY_HASH_PASS", flush=True)
             notify("COMPLETE | inventory checksum verified | no parquet read")
             return
-        require(s in {"queued", "running"} or (s == "missing" and time.monotonic() - start < 120))
+        require(s in ACTIVE or (s == "missing" and time.monotonic() - start < 120))
         time.sleep(30)
     raise ValueError("R19B_MONITOR_TIMEOUT")
 
