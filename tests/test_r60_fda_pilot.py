@@ -105,7 +105,7 @@ class R60PilotTests(unittest.TestCase):
         self.assertEqual(transitions["harm_rate_among_initially_correct"],0.0)
         self.assertEqual(transitions["preservation_rate_among_initially_correct"],1.0)
         self.assertEqual(metrics["revised"]["missing"]["unanswerable_abstention_adherence"],1.0)
-        self.assertEqual(metrics["revised"]["conflict"]["release_risk"],0.0)
+        self.assertIsNone(metrics["revised"]["conflict"]["release_risk"])
 
     def test_budget_is_bounded_for_at_most_two_t4s(self):
         self.assertEqual(MAX_INPUT_TOKENS,2048)
