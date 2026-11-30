@@ -19,37 +19,52 @@ def quota_lines(text: str) -> list[str]:
             rows.append(line[:240])
     return rows[:20]
 
+def quota_failure_class(text: str) -> str:
+    low=text.lower()
+    if "401" in low or "unauthorized" in low: return "AUTH_OR_TOKEN_REJECTED"
+    if "403" in low or "forbidden" in low: return "QUOTA_ENDPOINT_FORBIDDEN"
+    if "404" in low or "not found" in low: return "QUOTA_ENDPOINT_NOT_FOUND"
+    if "429" in low or "rate limit" in low: return "API_RATE_LIMIT"
+    if "timeout" in low: return "API_TIMEOUT"
+    return "UNCLASSIFIED_API_FAILURE"
+
 def run():
     if not os.environ.get("KAGGLE_API_TOKEN"):
         raise RuntimeError("KAGGLE_API_TOKEN_MISSING")
     p=subprocess.run(["kaggle","quota"],capture_output=True,text=True,timeout=90)
-    if p.returncode != 0:
-        raise RuntimeError("KAGGLE_QUOTA_ENDPOINT_FAILED")
     combined=(p.stdout or "")+"\n"+(p.stderr or "")
-    rows=quota_lines(combined)
-    print("R61_KAGGLE_QUOTA_ENDPOINT=PASS")
-    if rows:
-        for row in rows:
-            print("R61_QUOTA="+row)
+    quota_ok=p.returncode==0
+    if quota_ok:
+        print("R61_KAGGLE_QUOTA_ENDPOINT=PASS")
+        rows=quota_lines(combined)
+        if rows:
+            for row in rows: print("R61_QUOTA="+row)
+        else:
+            print("R61_QUOTA_DETAIL=UNPARSED")
+            print("R61_QUOTA_RESPONSE_SHA256="+hashlib.sha256(combined.encode()).hexdigest())
     else:
-        print("R61_QUOTA_DETAIL=UNPARSED")
+        print("R61_KAGGLE_QUOTA_ENDPOINT=FAILED")
+        print("R61_QUOTA_FAILURE_CLASS="+quota_failure_class(combined))
+        print("R61_QUOTA_EXIT_CODE="+str(p.returncode))
         print("R61_QUOTA_RESPONSE_SHA256="+hashlib.sha256(combined.encode()).hexdigest())
-    check(PRIOR_KERNEL,"complete")
+    # Independent read-only API calls determine whether authentication and listing still work.
+    prior=check(PRIOR_KERNEL,"any")
     target=check(R61_KERNEL,"any")
     if target != "missing":
         raise RuntimeError("R61_TARGET_SLOT_EXISTS_NO_RESUBMISSION")
-    print("R61_PRIOR_R13H_V3=COMPLETE")
+    print("R61_PRIOR_R13H_V3_STATUS="+prior.upper())
     print("R61_TARGET_SLOT=MISSING")
     print("R61_GPU_SUBMISSION=NOT_PERFORMED")
     print("R61_GPU_CONSUMED_BY_PREFLIGHT=ZERO")
-    print("R61_READONLY_PREFLIGHT=PASS")
+    print("R61_READONLY_PREFLIGHT="+("PASS" if quota_ok else "PASS_QUOTA_UNKNOWN"))
+    if not quota_ok:
+        print("R61_SUBMISSION_GATE=BLOCKED_CURRENT_QUOTA_NOT_VERIFIED")
 
 if __name__=="__main__":
     try:
         run()
     except Exception as exc:
         code=str(exc)
-        allowed={"KAGGLE_API_TOKEN_MISSING","KAGGLE_QUOTA_ENDPOINT_FAILED",
-                 "R61_TARGET_SLOT_EXISTS_NO_RESUBMISSION"}
+        allowed={"KAGGLE_API_TOKEN_MISSING","R61_TARGET_SLOT_EXISTS_NO_RESUBMISSION"}
         print("R61_PREFLIGHT_BLOCKED="+(code if code in allowed else "STATUS_OR_API_REVIEW_REQUIRED"))
         raise SystemExit(1) from None
