@@ -1,0 +1,50 @@
+name: R34 Row Group Isolation Preflight
+on:
+  pull_request:
+    paths:
+      - 'scripts/r34_isolation_controller.py'
+      - '.github/workflows/r34-private-isolation.yml'
+  workflow_dispatch:
+    inputs:
+      confirm_private_metadata_scope:
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: r34-isolation-check
+  cancel-in-progress: false
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pyarrow==23.0.1
+      - run: python scripts/r34_isolation_controller.py --self-test
+  private-check:
+    needs: synthetic
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'yeatasim-cse9/risk-aware-medical-llm-verifier' && github.ref == 'refs/heads/main' && inputs.confirm_private_metadata_scope && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install kaggle==2.2.5 six==1.17.0
+      - name: Private CPU identifier-only row-group preflight
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          R13G_PRIVATE_CONFIG: ${{ secrets.R13G_PRIVATE_CONFIG }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/r34_isolation_controller.py
