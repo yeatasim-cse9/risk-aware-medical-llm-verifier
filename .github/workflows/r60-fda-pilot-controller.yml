@@ -1,0 +1,116 @@
+name: R60 FDA Qwen Private Pilot Controller
+run-name: R60 FDA pilot ${{ inputs.operation }} by ${{ github.actor }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Choose read-only preflight, prepare, one-shot submit, status or verify"
+        type: choice
+        options: [preflight, prepare, submit, status, verify]
+        default: preflight
+        required: true
+      confirm_one_gpu_run:
+        description: "Submit exactly one private GPU run (maximum 2 GPU device-hours)"
+        type: boolean
+        default: false
+        required: true
+      confirm_rights_quota_and_privacy:
+        description: "Confirm private dataset, processing rights and sufficient remaining Kaggle GPU quota"
+        type: boolean
+        default: false
+        required: true
+      source_commit:
+        description: "For verify only: exact 40-character submission source commit"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: r60-fda-qwen4b-one-shot-controller
+  cancel-in-progress: false
+
+jobs:
+  controller:
+    if: github.repository == 'yeatasim-cse9/risk-aware-medical-llm-verifier' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Validate source commit for verification
+        if: inputs.operation == 'verify'
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_commit }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Supply the exact 40-character source commit printed by the submit run"
+            exit 1
+          fi
+      - name: Checkout frozen source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.operation == 'verify' && inputs.source_commit || github.sha }}
+          persist-credentials: false
+      - name: Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Offline R60 regression tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_r60_fda_pilot.py -v
+          python -m py_compile scripts/r60_fda_pilot_runner.py scripts/r60_fda_pilot_controller.py scripts/verify_r60_fda_pilot.py
+      - name: Install pinned Kaggle CLI
+        if: inputs.operation != 'prepare'
+        run: python -m pip install "kaggle==2.2.5" "six==1.17.0"
+      - name: Require Kaggle API token
+        if: inputs.operation != 'prepare'
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        shell: bash
+        run: |
+          if [[ -z "$KAGGLE_API_TOKEN" ]]; then
+            echo "::error::Kaggle API token is not configured"
+            exit 1
+          fi
+      - name: Build and retain code-only package
+        if: inputs.operation == 'prepare'
+        run: |
+          set -euo pipefail
+          python scripts/build_r60_fda_pilot.py --commit "$(git rev-parse HEAD)" --out build/r60-fda-pilot
+          python -m py_compile build/r60-fda-pilot/runner.py
+      - name: Upload code-only package preview
+        if: inputs.operation == 'prepare'
+        uses: actions/upload-artifact@v4
+        with:
+          name: r60-fda-pilot-code-${{ github.run_id }}
+          path: build/r60-fda-pilot
+          retention-days: 7
+      - name: Read-only preflight
+        if: inputs.operation == 'preflight'
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: python scripts/r60_fda_pilot_controller.py preflight
+      - name: One-shot private GPU submission
+        if: inputs.operation == 'submit'
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CONFIRM_ONE_GPU_RUN: ${{ inputs.confirm_one_gpu_run }}
+          CONFIRM_RIGHTS_QUOTA_AND_PRIVACY: ${{ inputs.confirm_rights_quota_and_privacy }}
+        run: python scripts/r60_fda_pilot_controller.py submit
+      - name: Read remote status only
+        if: inputs.operation == 'status'
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: python scripts/r60_fda_pilot_controller.py status
+      - name: Download and independently verify private aggregate
+        if: inputs.operation == 'verify'
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: python scripts/r60_fda_pilot_controller.py verify
