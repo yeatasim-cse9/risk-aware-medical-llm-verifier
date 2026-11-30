@@ -15,8 +15,8 @@ on:
         type: boolean
         default: false
         required: true
-      confirm_rights_quota_and_privacy:
-        description: "Confirm private dataset, processing rights and sufficient remaining Kaggle GPU quota"
+      confirm_private_dataset_and_quota:
+        description: "Confirm the Kaggle dataset is PRIVATE and at least 2 GPU device-hours remain"
         type: boolean
         default: false
         required: true
@@ -102,7 +102,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CONFIRM_ONE_GPU_RUN: ${{ inputs.confirm_one_gpu_run }}
-          CONFIRM_RIGHTS_QUOTA_AND_PRIVACY: ${{ inputs.confirm_rights_quota_and_privacy }}
+          CONFIRM_PRIVATE_DATASET_AND_QUOTA: ${{ inputs.confirm_private_dataset_and_quota }}
         run: python scripts/r60_fda_pilot_controller.py submit
       - name: Read remote status only
         if: inputs.operation == 'status'
