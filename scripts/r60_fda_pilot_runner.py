@@ -213,12 +213,11 @@ def score(raw, gold):
     return {"status": status, "correct_emit": bool(correct_emit), "wrong_emit": bool(wrong_emit),
             "correct_action": bool(correct_action)}
 
-def summarize(rows, phase):
-    subset = rows if phase == "all" else [r for r in rows if r["condition"] == phase]
+def summarize(rows, condition, phase):
+    subset = rows if condition == "all" else [r for r in rows if r["condition"] == condition]
     n = len(subset)
     answerable = [r for r in subset if not r["gold_is_abstain"]]
     unanswerable = [r for r in subset if r["gold_is_abstain"]]
-    statuses = collections.Counter(r[phase_name]["status"] for r in subset) if False else None
     status_counts = collections.Counter(r[phase]["status"] for r in subset)
     correct_emit = sum(r[phase]["correct_emit"] for r in subset)
     wrong_emit = sum(r[phase]["wrong_emit"] for r in subset)
@@ -284,7 +283,7 @@ def metrics_from_group_stats(group_stats):
                          "original": row["original"], "revised": row["revised"]})
     require(len(flat) == 256, "GROUP_STATS_CASE_COUNT")
     result = {
-        phase: {condition: summarize(flat, condition) for condition in ("all", *CONDITIONS)}
+        phase: {condition: summarize(flat, condition, phase) for condition in ("all", *CONDITIONS)}
         for phase in ("original", "revised")
     }
     answerable_n = sum(not r["gold_is_abstain"] for r in flat)
