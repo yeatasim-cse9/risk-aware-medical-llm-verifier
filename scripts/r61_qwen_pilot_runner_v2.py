@@ -96,6 +96,8 @@ def verify_inputs(root):
     require(receipt.get("status") == "PROMPT_PREPARATION_ONLY", "R63_PREPARATION_RECEIPT_STATUS_FAIL")
     require(receipt.get("cases") == 256 and receipt.get("groups") == 64, "R63_PREPARATION_RECEIPT_SCOPE_FAIL")
     require(receipt.get("model") == MODEL_ID and receipt.get("revision") == MODEL_REVISION, "R63_PREPARATION_RECEIPT_MODEL_FAIL")
+    require(receipt.get("hashes", {}).get("contexts.json") == INPUT_FILES["contexts.json"][1], "R63_RECEIPT_CONTEXT_HASH_FAIL")
+    require(receipt.get("hashes", {}).get("original_messages.json") == INPUT_FILES["original_messages.json"][1], "R63_RECEIPT_MESSAGES_HASH_FAIL")
     contexts = json.loads((root / "contexts.json").read_text(encoding="utf-8"))
     messages = json.loads((root / "original_messages.json").read_text(encoding="utf-8"))
     require(isinstance(contexts, dict) and isinstance(messages, dict), "R63_INPUT_JSON_SCHEMA_FAIL")
