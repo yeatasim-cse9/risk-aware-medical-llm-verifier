@@ -130,6 +130,16 @@ def save_only():
         allowed_code_files = {"R63_Qwen_Pilot.ipynb", "medical-llm-r61-qwen-pilot.ipynb"}
         gate(code_file in allowed_code_files, "R63_KERNEL_READBACK_CODE_FAIL")
         gate((verify_dir / code_file).is_file(), "R63_KERNEL_READBACK_NOTEBOOK_MISSING")
+        pulled_notebook = json.loads((verify_dir / code_file).read_text(encoding="utf-8"))
+        pulled_code = "".join(
+            "".join(cell.get("source", []))
+            for cell in pulled_notebook.get("cells", [])
+            if cell.get("cell_type") == "code"
+        )
+        gate('R61_GPU_AUTHORIZED = "NO"' in pulled_code, "R63_KERNEL_READBACK_AUTHORIZATION_DEFAULT_FAIL")
+        gate('RUNNER_COMMIT = "e926e2eaf591c46bb7d8257cdea06baa3b3e8020"' in pulled_code, "R63_KERNEL_READBACK_RUNNER_COMMIT_FAIL")
+        gate('RUNNER_GIT_BLOB_SHA1 = "55dd00bcc64acc93be617c49e93d9bd6ca76bc53"' in pulled_code, "R63_KERNEL_READBACK_RUNNER_BLOB_FAIL")
+        print("R63_KERNEL_READBACK_NOTEBOOK_SOURCE=PASS")
         print("R63_KERNEL_READBACK=PASS")
         print("R63_KERNEL_PRIVATE=PASS")
         print("R63_KERNEL_GPU_DISABLED=PASS")
