@@ -118,6 +118,9 @@ def save_only():
             timeout=300,
         )
         pulled_meta = json.loads((verify_dir / "kernel-metadata.json").read_text(encoding="utf-8"))
+        print("R63_READBACK_ID=" + str(pulled_meta.get("id", "MISSING")))
+        print("R63_READBACK_CODE_FILE=" + str(pulled_meta.get("code_file", "MISSING"))[:160])
+        print("R63_READBACK_DATASET_SOURCE_COUNT=" + str(len(pulled_meta.get("dataset_sources", []))))
         gate(pulled_meta.get("id") == KERNEL, "R63_KERNEL_READBACK_ID_FAIL")
         gate(as_bool(pulled_meta.get("is_private")), "R63_KERNEL_READBACK_PRIVACY_FAIL")
         gate(not as_bool(pulled_meta.get("enable_gpu")), "R63_KERNEL_READBACK_GPU_NOT_DISABLED")
