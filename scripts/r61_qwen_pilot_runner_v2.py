@@ -232,6 +232,9 @@ def run(args):
     notebook_start = os.getenv("R61_NOTEBOOK_START_MONOTONIC")
     start = float(notebook_start) if notebook_start else time.monotonic()
     deadline = start + INTERNAL_WALL_SECONDS
+    STAGE = "AUTHORIZATION"
+    require(os.getenv("R61_GPU_AUTHORIZED") == "YES", "R63_EXPLICIT_GPU_AUTHORIZATION_REQUIRED")
+    require(bool(os.getenv("KAGGLE_KERNEL_RUN_TYPE")), "R63_KAGGLE_RUNTIME_REQUIRED")
     output_dir = Path(args.output)
     require(not output_dir.exists(), "R63_OUTPUT_EXISTS_NO_RESUME")
     output_dir.mkdir(parents=True, exist_ok=False)
@@ -242,9 +245,6 @@ def run(args):
     previous_alarm_handler = signal.signal(signal.SIGALRM, timeout_handler)
     signal.setitimer(signal.ITIMER_REAL, max(0.0, remaining(deadline)))
     try:
-        STAGE = "AUTHORIZATION"
-        require(os.getenv("R61_GPU_AUTHORIZED") == "YES", "R63_EXPLICIT_GPU_AUTHORIZATION_REQUIRED")
-        require(bool(os.getenv("KAGGLE_KERNEL_RUN_TYPE")), "R63_KAGGLE_RUNTIME_REQUIRED")
         require(not output_path.exists() and not any(output_dir.iterdir()), "R63_OUTPUT_EXISTS_NO_RESUME")
         check_deadline(deadline, CALL_START_RESERVE_SECONDS)
         STAGE = "INPUT_INTEGRITY"
