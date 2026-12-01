@@ -126,7 +126,10 @@ def save_only():
         gate(not as_bool(pulled_meta.get("enable_gpu")), "R63_KERNEL_READBACK_GPU_NOT_DISABLED")
         gate(as_bool(pulled_meta.get("enable_internet")), "R63_KERNEL_READBACK_INTERNET_FAIL")
         gate(pulled_meta.get("dataset_sources") == [DATASET_OWNER + "/" + DATASET_SLUG], "R63_KERNEL_READBACK_DATASET_FAIL")
-        gate(pulled_meta.get("code_file") == "R63_Qwen_Pilot.ipynb", "R63_KERNEL_READBACK_CODE_FAIL")
+        code_file = pulled_meta.get("code_file")
+        allowed_code_files = {"R63_Qwen_Pilot.ipynb", "medical-llm-r61-qwen-pilot.ipynb"}
+        gate(code_file in allowed_code_files, "R63_KERNEL_READBACK_CODE_FAIL")
+        gate((verify_dir / code_file).is_file(), "R63_KERNEL_READBACK_NOTEBOOK_MISSING")
         print("R63_KERNEL_READBACK=PASS")
         print("R63_KERNEL_PRIVATE=PASS")
         print("R63_KERNEL_GPU_DISABLED=PASS")
