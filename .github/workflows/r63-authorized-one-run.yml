@@ -1,0 +1,51 @@
+name: R63 Authorized One Private GPU Run
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/r63-authorized-one-run.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: r63-authorized-one-run
+  cancel-in-progress: false
+jobs:
+  run-once:
+    if: github.repository == 'yeatasim-cse9/risk-aware-medical-llm-verifier' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 195
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Offline package and runner regression checks
+        run: |
+          python -m unittest discover -s tests -p test_r61_qwen_pilot_runner_v2.py -v
+          python -m unittest discover -s tests -p test_r63_kernel_package.py -v
+          PYTHONPATH=scripts python - <<'PY'
+          import tempfile
+          from pathlib import Path
+          import r63_authorized_one_run as c
+          with tempfile.TemporaryDirectory() as t:
+              c.build(Path(t))
+          assert c.quota_remaining("GPU 1.51h 28.49h 30.00h 2026-12-05T00:00:00Z") == 28.49
+          for raw in ("", "GPU 29h 1h 30h tomorrow", "GPU 1h 29h 40h tomorrow"):
+              try:
+                  c.quota_remaining(raw)
+              except RuntimeError:
+                  continue
+              raise AssertionError("unsafe quota accepted")
+          print("R63_OFFLINE_CONTROLLER_GATE=PASS")
+          PY
+      - name: Install verified CLI version
+        run: python -m pip install kaggle==2.2.5 kagglesdk==0.1.38 six==1.17.0
+      - name: Fresh gates and exactly one authorized submission
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/r63_authorized_one_run.py
