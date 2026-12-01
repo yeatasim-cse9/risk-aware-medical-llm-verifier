@@ -34,5 +34,5 @@ jobs:
         run: python -m pip install 'kaggle==2.2.5' 'six==1.17.0'
       - name: Save private Kaggle kernel with GPU disabled (no execution)
         env:
-          KAGGLE_API_TOKEN: \${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: python scripts/r63_save_private_kernel.py
