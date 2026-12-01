@@ -39,10 +39,14 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           python - <<'PY'
-          import json
           from kaggle.api.kaggle_api_extended import KaggleApi
+          from kagglesdk.datasets.types.dataset_api_service import (
+              ApiGetDatasetRequest,
+              ApiGetDatasetStatusRequest,
+          )
 
-          DATASET = "yeatasimbillah/r61-qwen-pilot-inputs"
+          OWNER = "yeatasimbillah"
+          SLUG = "r61-qwen-pilot-inputs"
           EXPECTED = {
               "R61_INPUT_MANIFEST.json": (1024, "7e1c6108de7ed9522650ba0137794b12290631e0c70c7ea2cdf43b5c1b5e61d9"),
               "README.txt": (1180, "804fa48f1da9fd736e6ec08bef59e0a41ecf9bc1def9926daf94c1aca8e65321"),
@@ -52,39 +56,27 @@ jobs:
               "run_qwen_pilot.py": (14027, "b01d5bfa20e4ed43ac7746259f5df93a9d705f74e8d8222b3652185579c2480f"),
           }
 
-          def get(obj, *names):
-              if isinstance(obj, dict):
-                  for name in names:
-                      if name in obj:
-                          return obj[name]
-              for name in names:
-                  if hasattr(obj, name):
-                      return getattr(obj, name)
-              if hasattr(obj, "to_dict"):
-                  d = obj.to_dict()
-                  if isinstance(d, dict):
-                      for name in names:
-                          if name in d:
-                              return d[name]
-              return None
-
           api = KaggleApi()
           api.authenticate()
-          ds = api.dataset_view(DATASET)
-          private = get(ds, "isPrivate", "is_private")
-          print("R62_DATASET_VIEW=PASS")
-          print("R62_DATASET_PRIVATE=" + ("PASS" if private is True else "FAIL_OR_UNVERIFIED"))
+          with api.build_kaggle_client() as client:
+              request = ApiGetDatasetRequest()
+              request.owner_slug = OWNER
+              request.dataset_slug = SLUG
+              dataset = client.datasets.dataset_api_client.get_dataset(request)
 
-          files = get(ds, "files")
-          if not isinstance(files, (list, tuple)):
-              raise SystemExit("R62_DATASET_FILE_METADATA_UNAVAILABLE")
+              status_request = ApiGetDatasetStatusRequest()
+              status_request.owner_slug = OWNER
+              status_request.dataset_slug = SLUG
+              status = client.datasets.dataset_api_client.get_dataset_status(status_request)
+
+          print("R62_DATASET_VIEW=PASS")
+          print("R62_DATASET_PRIVATE=" + ("PASS" if dataset.is_private is True else "FAIL"))
+          print("R62_DATASET_STATUS=" + status.status.name)
           observed = {}
-          for item in files:
-              name = get(item, "name", "fileName", "filename")
-              size = get(item, "totalBytes", "total_bytes", "size")
-              if not isinstance(name, str) or type(size) is not int:
+          for item in dataset.files:
+              if not item.name or type(item.total_bytes) is not int:
                   raise SystemExit("R62_DATASET_FILE_METADATA_SCHEMA_UNVERIFIED")
-              observed[name] = size
+              observed[item.name] = item.total_bytes
 
           names_match = set(observed) == set(EXPECTED) and len(observed) == len(EXPECTED)
           sizes_match = names_match and all(observed[name] == EXPECTED[name][0] for name in EXPECTED)
@@ -93,7 +85,12 @@ jobs:
           print("R62_EXACT_EXPECTED_FILE_SET=" + ("PASS" if names_match else "FAIL"))
           print("R62_EXPECTED_FILE_SIZES=" + ("PASS" if sizes_match else "FAIL"))
           print("R62_REMOTE_TOTAL_BYTES=" + str(total))
-          print("R62_DATASET_RELEASE_GATE=" + ("PASS_METADATA_ONLY" if private is True and names_match and sizes_match else "BLOCKED"))
+          ready = status.status.name == "READY"
+          print("R62_DATASET_PROCESSING=" + ("READY" if ready else "NOT_READY"))
+          release = dataset.is_private is True and names_match and sizes_match and ready
+          print("R62_DATASET_RELEASE_GATE=" + ("PASS_METADATA_ONLY" if release else "BLOCKED"))
           print("R62_DATASET_BYTES_DOWNLOADED=0")
           print("R62_GPU_SUBMISSION=NOT_PERFORMED")
+          if not release:
+              raise SystemExit("R62_DATASET_RELEASE_GATE_BLOCKED")
           PY
