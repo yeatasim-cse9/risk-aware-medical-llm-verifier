@@ -34,3 +34,43 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: python scripts/r61_kaggle_preflight.py
+      - name: Read-only R61 input dataset listing (no download)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          python - <<'PY'
+          import csv, io, json, subprocess
+          dataset = "yeatasimbillah/r61-qwen-pilot-inputs"
+          expected = {"R61_INPUT_MANIFEST.json", "README.txt", "contexts.json", "original_messages.json", "receipt.json", "run_qwen_pilot.py"}
+          p = subprocess.run(["kaggle", "datasets", "files", dataset, "--format", "json"], capture_output=True, text=True, timeout=90)
+          if p.returncode:
+              diagnostic = (p.stdout + "\n" + p.stderr).lower()
+              category = "NOT_FOUND_OR_INACCESSIBLE" if ("404" in diagnostic or "not found" in diagnostic or "403" in diagnostic or "forbidden" in diagnostic) else "API_OR_CLI_ERROR"
+              print("R62_DATASET_LISTING=" + category)
+              print("R62_DATASET_RELEASE_GATE=BLOCKED")
+          else:
+              try:
+                  try:
+                      rows = json.loads(p.stdout)
+                  except json.JSONDecodeError:
+                      reader = csv.DictReader(io.StringIO(p.stdout))
+                      rows = list(reader)
+                  if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+                      raise ValueError("schema")
+                  names = []
+                  for row in rows:
+                      name = row.get("name") or row.get("fileName") or row.get("filename") or row.get("Name")
+                      if not isinstance(name, str) or not name:
+                          raise ValueError("name")
+                      names.append(name)
+                  matched = len(names) == len(expected) and set(names) == expected
+                  print("R62_DATASET_LISTING=ACCESSIBLE")
+                  print("R62_FILE_COUNT=" + str(len(names)))
+                  print("R62_EXACT_EXPECTED_FILE_SET=" + ("PASS" if matched else "FAIL"))
+              except Exception:
+                  print("R62_DATASET_LISTING=UNRECOGNIZED_SCHEMA")
+              print("R62_REMOTE_BYTES_AND_PRIVACY=NOT_VERIFIED")
+              print("R62_DATASET_RELEASE_GATE=BLOCKED")
+          print("R62_DATASET_BYTES_DOWNLOADED=0")
+          print("R62_GPU_SUBMISSION=NOT_PERFORMED")
+          PY
