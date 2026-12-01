@@ -29,8 +29,8 @@ class FakeCuda:
         return self.free, self.total
 
 class FakeTorch:
-    def __init__(self, names):
-        self.cuda = FakeCuda(names)
+    def __init__(self, names, free=14 * 1024**3, total=16 * 1024**3):
+        self.cuda = FakeCuda(names, free=free, total=total)
 
 class R63RunnerTests(unittest.TestCase):
     def test_git_blob_sha1_uses_git_object_header(self):
@@ -110,7 +110,7 @@ class R63RunnerTests(unittest.TestCase):
             "sha256_or_git_blob": runner.git_blob_sha1(payload),
         }}
         with tempfile.TemporaryDirectory() as tmp, patch.object(runner.urllib.request, "urlopen", return_value=io.BytesIO(payload)):
-            runner.download_model_files(tmp, manifest, ("LICENSE",), time.monotonic() + 30)
+            runner.download_model_files(tmp, manifest, ("LICENSE",), time.monotonic() + 300)
             self.assertEqual((Path(tmp) / "LICENSE").read_bytes(), payload)
 
     def test_download_model_files_rejects_wrong_hash(self):
@@ -122,7 +122,7 @@ class R63RunnerTests(unittest.TestCase):
         }}
         with tempfile.TemporaryDirectory() as tmp, patch.object(runner.urllib.request, "urlopen", return_value=io.BytesIO(payload)):
             with self.assertRaisesRegex(RuntimeError, "R63_MODEL_FILE_HASH_FAIL:LICENSE"):
-                runner.download_model_files(tmp, manifest, ("LICENSE",), time.monotonic() + 30)
+                runner.download_model_files(tmp, manifest, ("LICENSE",), time.monotonic() + 300)
 
 if __name__ == "__main__":
     unittest.main()
