@@ -43,6 +43,7 @@ jobs:
           from kagglesdk.datasets.types.dataset_api_service import (
               ApiGetDatasetRequest,
               ApiGetDatasetStatusRequest,
+              ApiListDatasetFilesRequest,
           )
 
           OWNER = "yeatasimbillah"
@@ -72,11 +73,23 @@ jobs:
           print("R62_DATASET_VIEW=PASS")
           print("R62_DATASET_PRIVATE=" + ("PASS" if dataset.is_private is True else "FAIL"))
           print("R62_DATASET_STATUS=" + status.status.name)
+          files_request = ApiListDatasetFilesRequest()
+          files_request.owner_slug = OWNER
+          files_request.dataset_slug = SLUG
+          files_request.dataset_version_number = dataset.current_version_number
+          files_request.page_size = 100
           observed = {}
-          for item in dataset.files:
-              if not item.name or type(item.total_bytes) is not int:
-                  raise SystemExit("R62_DATASET_FILE_METADATA_SCHEMA_UNVERIFIED")
-              observed[item.name] = item.total_bytes
+          page_token = ""
+          while True:
+              files_request.page_token = page_token
+              files_response = client.datasets.dataset_api_client.list_dataset_files(files_request)
+              for item in files_response.dataset_files:
+                  if not item.name or type(item.total_bytes) is not int:
+                      raise SystemExit("R62_DATASET_FILE_METADATA_SCHEMA_UNVERIFIED")
+                  observed[item.name] = item.total_bytes
+              page_token = files_response.next_page_token
+              if not page_token:
+                  break
 
           names_match = set(observed) == set(EXPECTED) and len(observed) == len(EXPECTED)
           sizes_match = names_match and all(observed[name] == EXPECTED[name][0] for name in EXPECTED)
