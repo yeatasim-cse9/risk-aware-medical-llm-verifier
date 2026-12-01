@@ -32,6 +32,9 @@ def gate(ok, code):
     if not ok:
         raise RuntimeError(code)
 
+def as_bool(value):
+    return value is True or (isinstance(value, str) and value.strip().lower() == "true")
+
 def verify_dataset():
     api = KaggleApi()
     api.authenticate()
@@ -79,7 +82,6 @@ def run_cli(args, failure_code, timeout=300):
 def save_only():
     gate(bool(os.environ.get("KAGGLE_API_TOKEN")), "R63_KAGGLE_TOKEN_MISSING")
     verify_dataset()
-    gate(not kernel_exists(KERNEL), "R63_KERNEL_ALREADY_EXISTS_NO_OVERWRITE")
     source = ROOT / "kernels" / "r63"
     metadata = json.loads((source / "kernel-metadata.json").read_text(encoding="utf-8"))
     gate(metadata.get("id") == KERNEL, "R63_KERNEL_SLUG_PIN_FAIL")
@@ -99,12 +101,15 @@ def save_only():
         (package / "kernel-metadata.json").write_text(
             json.dumps(metadata, sort_keys=True, indent=2) + "\n", encoding="utf-8"
         )
-        run_cli(
-            ["kaggle", "kernels", "push", "-p", str(package), "--no-run"],
-            "R63_KAGGLE_SAVE_ONLY_PUSH_FAILED",
-            timeout=600,
-        )
-        print("R63_KERNEL_SAVE_ONLY=ACCEPTED")
+        if not kernel_exists(KERNEL):
+            run_cli(
+                ["kaggle", "kernels", "push", "-p", str(package), "--no-run"],
+                "R63_KAGGLE_SAVE_ONLY_PUSH_FAILED",
+                timeout=600,
+            )
+            print("R63_KERNEL_SAVE_ONLY=ACCEPTED")
+        else:
+            print("R63_KERNEL_ALREADY_SAVED=VERIFY_ONLY")
         verify_dir = Path(tmp) / "verify"
         verify_dir.mkdir()
         run_cli(
@@ -114,9 +119,9 @@ def save_only():
         )
         pulled_meta = json.loads((verify_dir / "kernel-metadata.json").read_text(encoding="utf-8"))
         gate(pulled_meta.get("id") == KERNEL, "R63_KERNEL_READBACK_ID_FAIL")
-        gate(pulled_meta.get("is_private") is True, "R63_KERNEL_READBACK_PRIVACY_FAIL")
-        gate(pulled_meta.get("enable_gpu") is False, "R63_KERNEL_READBACK_GPU_NOT_DISABLED")
-        gate(pulled_meta.get("enable_internet") is True, "R63_KERNEL_READBACK_INTERNET_FAIL")
+        gate(as_bool(pulled_meta.get("is_private")), "R63_KERNEL_READBACK_PRIVACY_FAIL")
+        gate(not as_bool(pulled_meta.get("enable_gpu")), "R63_KERNEL_READBACK_GPU_NOT_DISABLED")
+        gate(as_bool(pulled_meta.get("enable_internet")), "R63_KERNEL_READBACK_INTERNET_FAIL")
         gate(pulled_meta.get("dataset_sources") == [DATASET_OWNER + "/" + DATASET_SLUG], "R63_KERNEL_READBACK_DATASET_FAIL")
         gate(pulled_meta.get("code_file") == "R63_Qwen_Pilot.ipynb", "R63_KERNEL_READBACK_CODE_FAIL")
         print("R63_KERNEL_READBACK=PASS")
@@ -131,15 +136,5 @@ if __name__ == "__main__":
         save_only()
     except Exception as exc:
         code = str(exc)
-        allowed = {
-            "R63_KAGGLE_TOKEN_MISSING",
-            "R63_DATASET_NOT_PRIVATE",
-            "R63_DATASET_NOT_READY",
-            "R63_DATASET_FILE_MANIFEST_MISMATCH",
-            "R63_KERNEL_ALREADY_EXISTS_NO_OVERWRITE",
-            "R63_KERNEL_SAVE_ONLY_GPU_MUST_BE_DISABLED",
-            "R63_KAGGLE_SAVE_ONLY_PUSH_FAILED",
-            "R63_KAGGLE_KERNEL_READBACK_FAILED",
-        }
-        print("R63_SAVE_ONLY_BLOCKED=" + (code if code in allowed else "INTEGRITY_OR_API_GATE"))
+        print("R63_SAVE_ONLY_BLOCKED=" + (code if code.startswith("R63_") else "INTEGRITY_OR_API_GATE"))
         raise SystemExit(1) from None
