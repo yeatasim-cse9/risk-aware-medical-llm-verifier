@@ -233,11 +233,14 @@ def run(args):
     start = float(notebook_start) if notebook_start else time.monotonic()
     deadline = start + INTERNAL_WALL_SECONDS
     output_dir = Path(args.output)
-    output_dir.mkdir(parents=True, exist_ok=True)
+    require(not output_dir.exists(), "R63_OUTPUT_EXISTS_NO_RESUME")
+    output_dir.mkdir(parents=True, exist_ok=False)
     model = None
     torch = None
     call_count = 0
     output_path = output_dir / "outputs.jsonl"
+    previous_alarm_handler = signal.signal(signal.SIGALRM, timeout_handler)
+    signal.setitimer(signal.ITIMER_REAL, max(0.0, remaining(deadline)))
     try:
         STAGE = "AUTHORIZATION"
         require(os.getenv("R61_GPU_AUTHORIZED") == "YES", "R63_EXPLICIT_GPU_AUTHORIZATION_REQUIRED")
@@ -368,6 +371,7 @@ def run(args):
         raise
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_alarm_handler)
         if model is not None:
             del model
         if torch is not None and torch.cuda.is_available():
